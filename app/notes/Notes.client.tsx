@@ -9,7 +9,7 @@ import { useDebounce } from "use-debounce";
 // Components
 import NoteList from "@/components/NoteList/NoteList";
 import Pagination from "@/components/Pagination/Pagination";
-import NoteModal from "@/components/NoteModal/NoteModal";
+import NoteModal from "@/components/Modal/Modal";
 import SearchBox from "@/components/SearchBox/SearchBox";
 
 interface NotesClientProps {
