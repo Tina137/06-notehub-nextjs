@@ -4,11 +4,11 @@ import { useMutation, useQueryClient } from "@tanstack/react-query";
 import css from "./NoteList.module.css";
 import Link from "next/link";
 
-type Props = {
+type NoteListProps = {
   notes: Note[];
 };
 
-const NoteList = ({ notes }: Props) => {
+const NoteList = ({ notes }: NoteListProps) => {
   const queryClient = useQueryClient();
   const { mutate } = useMutation({
     mutationFn: async (id: string) => await deleteList(id),
@@ -22,7 +22,7 @@ const NoteList = ({ notes }: Props) => {
       {notes.length > 0 &&
         notes.map((note) => (
           <li key={note.id} className={css.listItem}>
-            <Link href={`notes/${String(note.id)}`}>
+            <Link href={`/notes/${String(note.id)}`}>
               <h2 className={css.title}>{note.title}</h2>
               <p className={css.content}>{note.content}</p>
             </Link>

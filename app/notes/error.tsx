@@ -1,15 +1,16 @@
 "use client";
 
-type Props = {
-  error: Error;
+type ErrorProps = {
+  error: Error & { digest?: string };
+  reset: () => void;
 };
 
-const Error = ({ error }: Props) => {
+export default function Error({ error, reset }: ErrorProps) {
   return (
     <div>
-      <p>Could not fetch the list of notes. {error.message}</p>
+      <p>Could not fetch the list of notes.</p>
+      <p>{error.message}</p>
+      <button onClick={reset}>Try again</button>
     </div>
   );
-};
-
-export default Error;
+}

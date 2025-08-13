@@ -11,6 +11,7 @@ import NoteList from "@/components/NoteList/NoteList";
 import Pagination from "@/components/Pagination/Pagination";
 import NoteModal from "@/components/Modal/Modal";
 import SearchBox from "@/components/SearchBox/SearchBox";
+import NoteForm from "@/components/NoteForm/NoteForm";
 
 interface NotesClientProps {
   initialData: Awaited<ReturnType<typeof fetchNotes>>;
@@ -51,7 +52,7 @@ export default function NotesClient({
     <div className={css.app}>
       <div className={css.toolbar}>
         <SearchBox inputValue={inputValue} changeInput={changeInput} />
-        {data && (
+        {data.totalPages > 1 && (
           <Pagination
             totalPages={data.totalPages}
             page={page}
@@ -63,7 +64,11 @@ export default function NotesClient({
         </button>
       </div>
       {data && <NoteList notes={data?.notes} />}
-      {isModalOpen && <NoteModal onClose={modalClose} />}
+      {isModalOpen && (
+        <NoteModal onClose={modalClose}>
+          <NoteForm onClose={modalClose} />
+        </NoteModal>
+      )}
     </div>
   );
 }

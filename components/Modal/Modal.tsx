@@ -1,14 +1,9 @@
 import css from "./Modal.module.css";
 import { createPortal } from "react-dom";
 import { useEffect } from "react";
+import { ModalProps } from "@/types/note";
 
-import NoteForm from "../NoteForm/NoteForm";
-
-interface NoteModalProps {
-  onClose: () => void;
-}
-
-export default function NoteModal({ onClose }: NoteModalProps) {
+export default function NoteModal({ onClose, children }: ModalProps) {
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
@@ -24,11 +19,13 @@ export default function NoteModal({ onClose }: NoteModalProps) {
       document.body.style.overflow = "";
     };
   }, [onClose]);
+
   const handleBackdropClick = (event: React.MouseEvent<HTMLDivElement>) => {
     if (event.target === event.currentTarget) {
       onClose();
     }
   };
+
   return createPortal(
     <div
       className={css.backdrop}
@@ -36,9 +33,7 @@ export default function NoteModal({ onClose }: NoteModalProps) {
       role="dialog"
       aria-modal="true"
     >
-      <div className={css.modal}>
-        <NoteForm onClose={onClose} />
-      </div>
+      <div className={css.modal}>{children}</div>
     </div>,
     document.body
   );
